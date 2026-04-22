@@ -1,3 +1,4 @@
+from __future__ import annotations
 from ..models import Trade
 from .metrics import hold_minutes, pnl_percent
 

@@ -5,6 +5,10 @@ final class TradeListViewModel: ObservableObject {
     @Published var trades: [Trade] = []
     @Published var errorMessage: String?
     @Published var isSubmitting = false
+    @Published var analyticsSummary: AnalyticsSummary?
+    @Published var coachingSummary: CoachingSummary?
+    @Published var selectedWindow: InsightsWindow = .session
+    @Published var isLoadingInsights = false
 
     private let api = APIClient()
     private let isoFormatter: ISO8601DateFormatter = {
@@ -67,6 +71,28 @@ final class TradeListViewModel: ObservableObject {
         } catch {
             errorMessage = error.localizedDescription
             return trade
+        }
+    }
+
+    func loadAnalytics() async {
+        isLoadingInsights = true
+        defer { isLoadingInsights = false }
+        do {
+            analyticsSummary = try await api.fetchAnalytics(window: selectedWindow)
+            errorMessage = nil
+        } catch {
+            errorMessage = error.localizedDescription
+        }
+    }
+
+    func loadCoaching() async {
+        isLoadingInsights = true
+        defer { isLoadingInsights = false }
+        do {
+            coachingSummary = try await api.fetchCoaching(window: selectedWindow)
+            errorMessage = nil
+        } catch {
+            errorMessage = error.localizedDescription
         }
     }
 

@@ -1,3 +1,4 @@
+from __future__ import annotations
 from datetime import datetime
 from typing import Any
 
@@ -43,6 +44,10 @@ class AnalyticsSummary(BaseModel):
     avg_pnl: float
     avg_hold_minutes: float
     behavior_counts: dict[str, int]
+
+
+class AnalyticsWindowRequest(BaseModel):
+    window: str = Field(default="session", pattern="^(daily|session)$")
 
 
 class CoachingRequest(BaseModel):

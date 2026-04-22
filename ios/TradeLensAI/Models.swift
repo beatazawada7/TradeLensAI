@@ -53,3 +53,35 @@ enum TradeEmotion: String, CaseIterable, Identifiable {
 
     var id: String { rawValue }
 }
+
+enum InsightsWindow: String, CaseIterable, Identifiable {
+    case daily
+    case session
+
+    var id: String { rawValue }
+
+    var title: String {
+        rawValue.capitalized
+    }
+}
+
+struct AnalyticsSummary: Codable {
+    let totalTrades: Int
+    let winRate: Double
+    let totalPnl: Double
+    let avgPnl: Double
+    let avgHoldMinutes: Double
+    let behaviorCounts: [String: Int]
+}
+
+struct CoachingRequest: Codable {
+    let window: String
+}
+
+struct CoachingSummary: Codable {
+    let summary: String
+    let strengths: [String]
+    let weaknesses: [String]
+    let actions: [String]
+    // `metadata` from API (nested) is ignored by Codable; extend when the app surfaces it
+}

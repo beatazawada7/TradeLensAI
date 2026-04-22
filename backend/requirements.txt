@@ -7,3 +7,5 @@ pydantic-settings
 openai
 pytest
 httpx
+PyJWT
+eval_type_backport
